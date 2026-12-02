@@ -38,9 +38,9 @@ void Application::run(void)
   delay(2000);
 
   Serial.print("Temperature : ");
-  Serial.println(temp.getDegres);
+  Serial.println(tempHum.lireDegres);
   Serial.print("Humidité : ");
-  Serial.println(temp.getHumidity);
+  Serial.println(tempHum.lireHumidity);
 
   Serial.print("Distance : ");
   Serial.println(ultrason.getDistance);

@@ -17,7 +17,6 @@ float Temperature::getDegres()
 {
     degres=sht31.getTemperature;
     return degres;
-
 }
 
 float Temperature::getHumidity()

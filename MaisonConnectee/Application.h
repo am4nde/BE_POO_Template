@@ -24,7 +24,7 @@ class Application
     LED lampe;
     Buzzer buzzer;
     Ultrasonic ultrason;
-    Temperature temp;
+    Temperature tempHum;
 
   public :
     /**
