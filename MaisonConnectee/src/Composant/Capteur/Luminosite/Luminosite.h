@@ -7,16 +7,15 @@
 class Luminosite : public Capteur
 {
     private:
-        float eclairement;       // luminosité
-        int broche;         // broche du capteur
+        float eclairement;       // luminosité en lux
+        int broche;              // broche du capteur
 
     public:
         Luminosite(String n, int b);
 
-        float getEclairement();       // renvoie la luminosité
-        
+        float getEclairement();       // lit le capteur et renvoie la luminosité en lux
 
-        void init() override;          // configure le capteur
+        void init() override;         // configure le capteur
 };
 
 #endif
