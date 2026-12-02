@@ -6,7 +6,8 @@
 #include <Arduino.h>
 #include "Application.h"
 
-Application::Application() : lampe("Eclairage",D5)
+Application::Application() 
+  : lampe("Eclairage",D5), buzzer("Alarme",D6)
 {
 }
   
@@ -19,14 +20,26 @@ Application::~Application()
 void Application::init(void)
 {
   lampe.init();
+  buzzer.init();
+  Serial.begin(115200);
 }
 
 
 void Application::run(void)
 {
   lampe.allumer();
-  delay(1000);
+  buzzer.activer();
+  delay(500);
 
   lampe.eteindre();
-  delay(1000);
+  buzzer.desactiver();
+  delay(500);
+
+  Serial.print("Temperature : ");
+  Serial.println(temp.getDegres);
+  Serial.print("Humidité : ");
+  Serial.println(temp.getHumidity);
+
+  Serial.print("Distance : ");
+  Serial.println(ultrason.getDistance);
 }

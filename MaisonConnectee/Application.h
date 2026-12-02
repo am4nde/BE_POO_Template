@@ -6,7 +6,13 @@
 #ifndef APPLICATION_H_
 #define APPLICATION_H_
 
+//Inclusion des actionneurs
 #include "src/Composant/Actionneur/LED/LED.h"
+#include "src/Composant/Actionneur/Buzzer/Buzzer.h"
+
+//Inclusion des capteurs
+#include "src/Composant/Capteur/Ultrasonic/Ultrasonic.h"
+#include "src/Composant/Capteur/Temperature/Temperature.h"
 
 /**
   * @class Application
@@ -16,7 +22,10 @@ class Application
 {
   private:
     LED lampe;
-    
+    Buzzer buzzer;
+    Ultrasonic ultrason;
+    Temperature temp;
+
   public :
     /**
      * @fn Application();
