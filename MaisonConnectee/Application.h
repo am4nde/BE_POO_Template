@@ -6,12 +6,17 @@
 #ifndef APPLICATION_H_
 #define APPLICATION_H_
 
+#include "src/Composant/Actionneur/LED/LED.h"
+
 /**
   * @class Application
   * @brief Classe Application 
 */    
 class Application
 {
+  private:
+    LED lampe;
+    
   public :
     /**
      * @fn Application();

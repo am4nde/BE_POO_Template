@@ -3,13 +3,11 @@
  * @author <mettre l'adresse mail ou nom prenom>
  * @brief Fichier source de l'application
  *********************************************************************/
+#include <Arduino.h>
 #include "Application.h"
 
-
-Application::Application()
+Application::Application() : lampe("Eclairage",D5)
 {
-  // Code
-  ; 
 }
   
 Application::~Application()
@@ -20,15 +18,15 @@ Application::~Application()
 
 void Application::init(void)
 {
-  // Code
-    ;
+  lampe.init();
 }
 
 
 void Application::run(void)
 {
-  // Code
-    ;
-}
+  lampe.allumer();
+  delay(1000);
 
-//quoicoubeh
+  lampe.eteindre();
+  delay(1000);
+}
