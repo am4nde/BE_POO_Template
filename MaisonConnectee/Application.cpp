@@ -28,12 +28,14 @@ void Application::init(void)
 void Application::run(void)
 {
   lampe.allumer();
-  buzzer.activer();
+  delay(500);
+  lampe.eteindre();
   delay(500);
 
-  lampe.eteindre();
+  buzzer.activer();
+  delay(100);
   buzzer.desactiver();
-  delay(500);
+  delay(2000);
 
   Serial.print("Temperature : ");
   Serial.println(temp.getDegres);
@@ -42,4 +44,5 @@ void Application::run(void)
 
   Serial.print("Distance : ");
   Serial.println(ultrason.getDistance);
+  delay(1000);
 }
