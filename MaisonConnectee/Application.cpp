@@ -7,7 +7,7 @@
 #include "Application.h"
 
 Application::Application() 
-  : lampe("Eclairage",D5), buzzer("Alarme",D6)
+  : lampe("Eclairage",D5), buzzer("Alarme",D6), ultrason("Distance",D7),tempHum("Temperature et humidite")
 {
 }
   
@@ -19,9 +19,13 @@ Application::~Application()
 
 void Application::init(void)
 {
+  Serial.begin(115200);
+
   lampe.init();
   buzzer.init();
-  Serial.begin(115200);
+  ultrason.init();
+  tempHum.init();
+  
 }
 
 
@@ -38,11 +42,11 @@ void Application::run(void)
   delay(2000);
 
   Serial.print("Temperature : ");
-  Serial.println(tempHum.lireDegres);
+  Serial.println(tempHum.lireDegres());
   Serial.print("Humidité : ");
-  Serial.println(tempHum.lireHumidity);
+  Serial.println(tempHum.lireHumidity());
 
   Serial.print("Distance : ");
-  Serial.println(ultrason.getDistance);
+  Serial.println(ultrason.getDistance());
   delay(1000);
 }

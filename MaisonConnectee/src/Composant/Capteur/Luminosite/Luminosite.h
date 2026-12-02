@@ -13,7 +13,7 @@ class Luminosite : public Capteur
     public:
         Luminosite(String n, int b);
 
-        float getEclairement() const;       // renvoie la luminosité
+        float getEclairement();       // renvoie la luminosité
         
 
         void init() override;          // configure le capteur

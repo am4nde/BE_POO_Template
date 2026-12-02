@@ -3,15 +3,14 @@
 
 #include <Arduino.h>
 #include "../Capteur.h"
-#include <Wire.h>
-#include "SHT31.h"
+#include <Adafruit_SHT31.h>
 
 class Temperature : public Capteur
 {
     private:
         float degres;       // température mesurée en degrés
         float humidity;     // humidité mesurée
-        SHT31 sht31;
+        Adafruit_SHT31 sht31;
 
     public:
         Temperature(String n);

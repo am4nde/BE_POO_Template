@@ -1,6 +1,5 @@
 
 #include "Temperature.h"
-#include <Wire.h>
 
 // Constructeur
 Temperature::Temperature(String n) : Capteur(n)
@@ -10,18 +9,18 @@ Temperature::Temperature(String n) : Capteur(n)
 // Initialisation
 void Temperature::init()
 {
-    sht31.begin()
+    sht31.begin(0x44);
 }
 
-float Temperature::getDegres()
+float Temperature::lireDegres()
 {
-    degres=sht31.getTemperature;
+    degres=sht31.readTemperature();
     return degres;
 }
 
-float Temperature::getHumidity()
+float Temperature::lireHumidity()
 {
-    humidity=sht31.getHumidity;
+    humidity=sht31.readHumidity();
     return humidity;
 }
 
