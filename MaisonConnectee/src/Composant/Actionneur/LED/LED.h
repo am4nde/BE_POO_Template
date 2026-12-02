@@ -16,7 +16,7 @@ class LED : public Actionneur
         void init() override;      // configure la broche
         void allumer();
         void eteindre();
-        bool getEtat() const;      // renvoie l'état actuel
+        bool getEtat();      // renvoie l'état actuel
 };
 
 #endif
