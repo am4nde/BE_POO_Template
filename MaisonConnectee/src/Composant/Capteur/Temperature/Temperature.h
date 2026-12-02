@@ -3,19 +3,21 @@
 
 #include <Arduino.h>
 #include "../Capteur.h"
+#include <Wire.h>
+#include "SHT31.h"
 
 class Temperature : public Capteur
 {
     private:
         float degres;       // température mesurée en degrés
         float humidity;     // humidité mesurée
-        int broche;         // broche du capteur
+        SHT31 sht31;
 
     public:
-        Temperature(String n, int b);
+        Temperature(String n);
 
-        float getDegres() const;       // renvoie la température
-        float getHumidity() const;     // renvoie l'humidité
+        float lireDegres() ;       // renvoie la température
+        float lireHumidity() ;     // renvoie l'humidité
 
         void init() override;          // configure le capteur
 };

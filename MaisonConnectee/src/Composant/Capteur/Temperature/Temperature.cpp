@@ -1,30 +1,28 @@
 
 #include "Temperature.h"
+#include <Wire.h>
 
 // Constructeur
-Temperature::Temperature(String n, int b) : Capteur(n)
+Temperature::Temperature(String n) : Capteur(n)
 {
-    broche = b;
 }
 
 // Initialisation
 void Temperature::init()
 {
-    pinMode(broche, INPUT);
+    sht31.begin()
 }
 
 float Temperature::getDegres()
 {
-    int brut = analogRead(broche); 
-    degres=brut;
+    degres=sht31.getTemperature;
     return degres;
 
 }
 
 float Temperature::getHumidity()
 {
-    int brut = analogRead(broche); 
-    humidity=brut;
+    humidity=sht31.getHumidity;
     return humidity;
 }
 
